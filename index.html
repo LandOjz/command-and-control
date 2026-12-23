@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Command&amp;Control</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <button id="home-btn" class="primary">← HOME</button>
+        <div class="brand"><span class="glyph">◈</span> COMMAND&amp;CONTROL</div>
+        <div id="feedstat" class="feedstat">NO FEED</div>
+        <div id="net" class="net" aria-hidden="true"></div>
+      </header>
+
+      <main class="stage">
+        <aside class="panel left">
+          <div class="panel-title">YOUR TEAM</div>
+          <div id="roster"></div>
+          <div id="orders" class="orders" hidden></div>
+          <div class="planbar"><button id="undo">UNDO</button><button id="clearplan">CLEAR PLAN</button><button id="rebrief" hidden>WATCH THE BRIEFING AGAIN</button></div>
+          <div id="contacts" class="contacts" aria-label="Enemy picture"></div>
+          <details class="fold"><summary>HELP</summary>
+          <h4>UNDER THE MOUSE</h4><div id="ground" class="ground">—</div>
+          <h4>KEYS</h4>
+          <ul class="howto">
+            <li><b>1 2 3</b> picks a man. With more men, <b>4 5 6</b> are your second fire team</li>
+            <li><b>Click the ground</b> and he goes there. Next to cover he gets behind it. Hold <b>Shift</b> for that exact spot</li>
+            <li><b>Click an enemy</b> to shoot him, <b>right click</b> to pin him. Nobody moves unless you pick a spot</li>
+            <li><b>Drag his line</b> to bend it</li>
+            <li><b>Q W E R</b> how fast he goes</li>
+            <li><b>F</b> after a path: shoot all the way along it</li>
+            <li><b>G</b> after a path: take turns along it with another man. <b>G</b> again: both go at once</li>
+            <li><b>G</b> with no path: stay with another man wherever you send him</li>
+            <li><b>U</b> his whole fire team stays with him. <b>U</b> again lets them go</li>
+            <li><b>T</b> throw what he brought: smoke, frag or flash</li>
+            <li><b>Drag</b> his line onto a fence or a car and he goes over it. Fences at a walk or a rush, cars and low walls only at a rush</li>
+            <li><b>L</b> what the map shows: the photo, thermal, or the ground they can see</li>
+            <li><b>Hide and watch</b>: still and low behind leaves, or back from a window, he sees them long before they see him. <b>B</b> holds his fire. A crossed-out eye means that enemy sees none of you</li>
+            <li><b>J</b> when he stops to shoot: keep moving</li>
+            <li><b>A S D</b> team calls</li>
+            <li><b>Tab</b> next enemy, <b>K</b> shoot, <b>P</b> pin</li>
+            <li><b>Y</b> when something looks wrong: marks the moment in the recording</li>
+            <li><b>Z</b> undo, <b>C</b> cover, <b>M</b> study</li>
+          </ul>
+          <h4>MAP COLOURS</h4>
+          <div class="legend"><i style="--c:#ffb050"></i>STRUCTURE: stops everything<br><i style="--c:#46e1f5"></i>COVER: shoot over it<br><i style="--c:#6ee682"></i>GREENERY: hides, 1 round in 10 gets through<br><i style="--c:#ece0be;height:2px"></i>HEIGHT LINES, in metres: close together is steep. High ground sees over cover, a crest hides you<br><i style="--c:#e8e2d2;border-radius:50%"></i>PEOPLE: walk near them to blend in a little<br>The ring round your man shows which sides are covered. A red arrow is an enemy with a clear shot at him.</div></details>
+          <div class="attrib" id="attrib"></div>
+        </aside>
+
+        <div class="viewport">
+          <canvas id="view"></canvas>
+          <div id="radio" class="radio"></div>
+          <div id="floors" class="floors" hidden></div>
+          <div id="looks" class="looks" role="group" aria-label="What the map shows"></div>
+          <div id="banner" class="banner"></div>
+          <div id="dock" class="dock">
+            <div id="prompt" class="prompt" hidden></div>
+            <div id="answers" class="answers" hidden></div>
+            <div class="gobox">
+              <div class="turn">TIME <strong id="clock">0:00</strong></div>
+              <div id="phase" class="phase">PLANNING</div>
+              <button id="execute" class="execute">GO &nbsp;<span class="key">SPACE</span></button>
+            </div>
+          </div>
+          <div id="fly" class="fly"><div class="fly-hud"><span class="fly-where"></span><span class="fly-high"></span><span class="fly-light"></span></div><div class="fly-sight"></div><div class="fly-feed"></div><div class="fly-text"><b></b><span></span></div><em>Any key to skip</em></div>
+          <section id="debrief" class="debrief" hidden></section>
+          <div id="loading" class="loading"><div class="loadtext">AWAITING TASKING</div></div>
+        </div>
+
+      </main>
+    </div>
+    <label id="go-anywhere" class="go-anywhere">GO ANYWHERE<input id="place" type="text" placeholder="town, street, or lat, lon" spellcheck="false" /><span id="place-note" class="place-note">Type a place to build a mission there</span></label>
+    <section id="screen-home" class="screen home"></section>
+    <section id="screen-ops" class="screen ops" hidden></section>
+    <section id="screen-shop" class="screen ops shop" hidden></section>
+    <section id="screen-recon" class="screen recon" hidden></section>
+    <section id="screen-yards" class="screen ops yards" hidden></section>
+    <section id="screen-duel" class="screen ops duel" hidden></section>
+    <section id="screen-scout" class="screen scout" hidden></section>
+    <section id="screen-editor" class="screen editor" hidden></section>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
